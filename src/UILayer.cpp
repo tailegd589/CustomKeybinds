@@ -161,13 +161,9 @@ static inline int platformButton() {
 
         dispatcher->updateModifierKeys(shift, ctrl, alt, cmd);
 
-        allowKeyDownThrough = true;
-        if (down) {
-            this->keyDown(key, timestamp);
-        } else {
-            this->keyUp(key, timestamp);
-        }
-        allowKeyDownThrough = false;
+        // handleKeypress is inline in newer Geode bindings, so call it
+        // directly instead of trying to hook it.
+        UILayer::handleKeypress(key, down, timestamp);
 
         dispatcher->updateModifierKeys(oShift, oCtrl, oAlt, oCmd);
 
