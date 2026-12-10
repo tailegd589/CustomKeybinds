@@ -233,9 +233,11 @@ static inline int platformButton() {
                 return ListenerResult::Stop;
             });
             this->defineKeybind("pause-level", [this](bool down, bool repeat, double timestamp) {
-                if (!repeat && down && this->isCurrentPlayLayer() && !this->isPaused()) {
-                    PlayLayer::get()->pauseGame(true);
-                    return ListenerResult::Stop;
+                if (!repeat && down) {
+                    if (auto playLayer = PlayLayer::get()) {
+                        playLayer->pauseGame(true);
+                        return ListenerResult::Stop;
+                    }
                 }
                 return ListenerResult::Propagate;
             });
