@@ -107,11 +107,7 @@ struct $modify(PauseLayer) {
 };
 
 struct $modify(UILayer) {
-    static void onModify(auto& self) {
-        (void)self.setHookPriority("UILayer::handleKeypress", Priority::Late);
-    }
-
-    static inline int platformButton() {
+static inline int platformButton() {
         return 1;
     }
 
@@ -328,10 +324,4 @@ struct $modify(UILayer) {
     }
 
     static inline bool allowKeyDownThrough = false;
-    void handleKeypress(cocos2d::enumKeyCodes key, bool down, double timestamp) {
-        if (key == enumKeyCodes::KEY_Escape || allowKeyDownThrough) {
-            UILayer::handleKeypress(key, down, timestamp);
-            allowKeyDownThrough = false;
-        }
-    }
 };

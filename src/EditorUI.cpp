@@ -278,14 +278,9 @@ struct $modify(EditorUI) {
 
     // popups are frequently in use, and we don't want keybinds to interfere with them
     bool isTopLevel() {
-        if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
-
-        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pDelegates->lastObject())) {
-            // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
-        }
-
-        return true;
+        // Geode 6.1 no longer exposes CCKeyboardDispatcher::m_pDelegates.
+        // Keep keybinds from firing while an IME/text-input delegate is active.
+        return !CCIMEDispatcher::sharedDispatcher()->hasDelegate();
     }
 
     void defineKeybind(std::string id, CopyableFunction<bool(bool, bool, double)> callback) {
