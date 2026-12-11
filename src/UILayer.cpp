@@ -215,8 +215,6 @@ static inline int platformButton() {
                 return ListenerResult::Stop;
             });
 
-            // do not do anything in the editor
-            if (!PlayLayer::get()) return;
             
             this->defineKeybind("place-checkpoint", [this](bool down, bool repeat, double timestamp) {
                 if (repeat || this->isPaused()) {
