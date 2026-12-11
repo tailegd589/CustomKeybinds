@@ -240,14 +240,14 @@ static inline int platformButton() {
                 return ListenerResult::Propagate;
             });
             this->defineKeybind("restart-level", [this](bool down, bool repeat, double timestamp) {
-                if (repeat || this->isPaused() || !this->isCurrentPlayLayer()) {
+                if (!(!repeat && !this->isPaused() && this->isCurrentPlayLayer())) {
                     return ListenerResult::Propagate;
                 }
                 this->pressKeyFallthrough(KEY_R, down, false, false, false, false, timestamp);
                 return ListenerResult::Stop;
             });
             this->defineKeybind("full-restart-level", [this](bool down, bool repeat, double timestamp) {
-                if (repeat || this->isPaused() || !this->isCurrentPlayLayer()) {
+                if (!(!repeat && !this->isPaused() && this->isCurrentPlayLayer())) {
                     return ListenerResult::Propagate;
                 }
                 this->pressKeyFallthrough(KEY_R, down, false, true, false, false, timestamp);
